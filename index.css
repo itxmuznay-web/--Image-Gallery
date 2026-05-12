@@ -1,0 +1,264 @@
+/* Global img reset - specific rules below override this */
+img {
+  height: auto;
+}
+
+.hero-section {
+  width: 100%;
+  max-width: 1400px;
+  min-height: 900px;
+  height: auto;
+  background-color: rgb(43, 41, 41);
+  text-align: center;
+  justify-content: center;
+  text-decoration: none;
+  color: antiquewhite;
+}
+
+/* From Uiverse.io by portseif */
+/* From Uiverse.io by Shoh2008 */
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  outline: none;
+  border: none;
+  border-radius: 10px;
+  transition: 0.5s;
+  background: #1e1e1e;
+  cursor: pointer;
+  color: greenyellow;
+  box-shadow: 0 0 10px #363636, inset 0 0 10px #363636;
+}
+
+button:hover {
+  animation: a 0.5s 1 linear;
+}
+
+@keyframes a {
+  0%   { transform: scale(0.7, 1.3); }
+  25%  { transform: scale(1.3, 0.7); }
+  50%  { transform: scale(0.7, 1.3); }
+  75%  { transform: scale(1.3, 0.7); }
+  100% { transform: scale(1, 1); }
+}
+
+.pic-All {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  padding: 20px;
+  background-color: rgb(43, 41, 41);
+}
+
+.pic-All img {
+  width: 250px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.pic-All img:hover {
+  transform: scale(1.08) translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  z-index: 1;
+}
+
+/* ===================== LIGHTBOX ===================== */
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.92);
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  box-sizing: border-box;
+  /* Clip the scaled image — no scrollbars ever */
+  overflow: hidden;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+/* The image scales via JS transform — overflow:hidden on .lightbox keeps it clean */
+.lb-img {
+  max-width: 90vw;
+  max-height: 78vh;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 0 40px rgba(255,255,255,0.2);
+  object-fit: contain;
+  transform-origin: center center;
+  transition: transform 0.2s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+  cursor: default;
+  display: block;
+}
+
+/* Zoom controls bar */
+.lb-zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 10001;
+  flex-shrink: 0;
+}
+
+.lb-zoom-btn {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  width: 38px;
+  height: 38px;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.2s ease, color 0.2s ease;
+  box-shadow: none;
+}
+
+.lb-zoom-btn:hover {
+  background: greenyellow;
+  color: #1e1e1e;
+  animation: none;
+}
+
+.lb-zoom-level {
+  color: white;
+  font-size: 14px;
+  min-width: 45px;
+  text-align: center;
+  font-family: monospace;
+}
+
+.lb-close {
+  position: fixed;
+  top: 20px;
+  right: 35px;
+  color: white;
+  font-size: 50px;
+  font-weight: bold;
+  cursor: pointer;
+  line-height: 1;
+  z-index: 10000;
+  transition: color 0.3s ease;
+  user-select: none;
+}
+
+.lb-close:hover {
+  color: greenyellow;
+}
+
+/* Active filter button */
+button.active {
+  background: greenyellow;
+  color: #1e1e1e;
+  box-shadow: 0 0 15px greenyellow, inset 0 0 10px #a0ff00;
+}
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* Fade-in animation for filtered images */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Zoom-in animation for lightbox open */
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 768px) {
+  .lb-img {
+    max-width: 95vw;
+    max-height: 72vh;
+  }
+
+  .lb-close {
+    top: 10px;
+    right: 15px;
+    font-size: 40px;
+  }
+
+  .lightbox {
+    padding: 10px;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .lb-img {
+    max-width: 98vw;
+    max-height: 65vh;
+  }
+
+  .lb-close {
+    top: 5px;
+    right: 10px;
+    font-size: 35px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lb-zoom-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+  }
+
+  .lightbox {
+    padding: 5px;
+    gap: 8px;
+  }
+
+  .pic-All img {
+    width: 150px;
+    height: 120px;
+  }
+
+  .hero-section {
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .filter-buttons {
+    padding: 0 10px;
+  }
+
+  button {
+    padding: 10px 15px;
+    font-size: 14px;
+  }
+}
